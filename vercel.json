@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"pnpm --filter @musike/web build","framework":null,"functions":{"api/index.ts":{"maxDuration":60}},"installCommand":"pnpm install","outputDirectory":"web/dist","rewrites":[{"destination":"/api/index","source":"/api/:path*"},{"destination":"/index.html","source":"/(.*)"}]}
