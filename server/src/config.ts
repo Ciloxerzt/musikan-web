@@ -1,14 +1,21 @@
+import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 // Folder of the server package (bundled builds pass every path through env instead).
 const root = typeof import.meta.url === "string" ? path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..") : process.cwd();
 
+/** Standalone yt-dlp binary shipped with the server (the Vercel build downloads it to dist/bin/). */
+function bundledYtdlp(): string | null {
+  const p = path.join(root, "dist", "bin", "yt-dlp");
+  return existsSync(p) ? p : null;
+}
+
 export const config = {
   port: Number(process.env.PORT ?? 4180),
   host: process.env.HOST ?? "0.0.0.0",
   /** Explicit yt-dlp executable. When unset it is located automatically (see tools.ts). */
-  ytdlpPath: process.env.YTDLP_PATH || null,
+  ytdlpPath: process.env.YTDLP_PATH || bundledYtdlp() || null,
   // Extra yt-dlp flags, e.g. YTDLP_EXTRA_ARGS="--cookies-from-browser firefox"
   ytdlpExtraArgs: (process.env.YTDLP_EXTRA_ARGS ?? "").split(" ").filter(Boolean),
   dataDir: process.env.MUSIKE_DATA_DIR ?? path.join(root, "data"),
